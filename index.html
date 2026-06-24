@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delta Remediation — BioLogix Technology</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --forest: #0f2218;
+  --green: #2E7D32;
+  --green-mid: #3d9442;
+  --lime: #a8d840;
+  --cream: #f2f0ea;
+  --white: #ffffff;
+  --gray: #8a9490;
+  --ink: #1a2820;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--forest);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HERO ───────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(46,125,50,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(168,216,64,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168,216,64,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 64px;
+}
+
+.logo-triangle {
+  width: 38px;
+  height: 38px;
+}
+
+.logo-name {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 20px;
+}
+
+.hero-headline {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.0;
+  color: var(--white);
+  max-width: 820px;
+  margin-bottom: 28px;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--lime);
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--gray);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 52px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 38px;
+  color: var(--lime);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray);
+  letter-spacing: .04em;
+  margin-top: 4px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--lime);
+  animation: scrollpulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollpulse {
+  0%, 100% { opacity: .3; }
+  50% { opacity: 1; }
+}
+
+/* ── NAV DOTS ──────────────────────────────── */
+.nav-dots {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(168,216,64,0.25);
+  cursor: pointer;
+  transition: all .25s ease;
+  border: none;
+}
+
+.dot.active, .dot:hover {
+  background: var(--lime);
+  transform: scale(1.4);
+}
+
+/* ── SECTIONS ──────────────────────────────── */
+.section {
+  padding: 100px 48px;
+  position: relative;
+}
+
+.section-light {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.section-mid {
+  background: #152a1e;
+}
+
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 14px;
+}
+
+.eyebrow-dark {
+  color: var(--green);
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.section-title-light { color: var(--ink); }
+
+.section-body {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--gray);
+  max-width: 580px;
+}
+
+.section-body-dark { color: #5a6b62; }
+
+/* ── PROBLEM/SOLUTION ──────────────────────── */
+.prob-sol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 48px;
+}
+
+.prob-col, .sol-col {
+  padding: 44px 40px;
+}
+
+.prob-col {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 2px 0 0 2px;
+}
+
+.sol-col {
+  background: var(--green);
+  border-radius: 0 2px 2px 0;
+}
+
+.col-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  color: rgba(255,255,255,0.5);
+}
+
+.sol-col .col-label { color: rgba(255,255,255,0.7); }
+
+.prob-col h3, .sol-col h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+.prob-col p, .sol-col p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.65);
+}
+
+.sol-col p { color: rgba(255,255,255,0.85); }
+
+/* ── TECHNOLOGY TABS ───────────────────────── */
+.tech-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 52px;
+  align-items: start;
+}
+
+.tech-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tech-tab {
+  padding: 20px 22px;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .2s ease;
+  background: transparent;
+  text-align: left;
+}
+
+.tech-tab:hover {
+  border-color: var(--lime);
+  background: rgba(168,216,64,0.04);
+}
+
+.tech-tab.active {
+  border-color: var(--lime);
+  background: rgba(168,216,64,0.07);
+}
+
+.tab-num {
+  font-size: 10px;
+  color: var(--lime);
+  font-weight: 600;
+  letter-spacing: .1em;
+  margin-bottom: 6px;
+}
+
+.tab-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.tab-hint {
+  font-size: 12.5px;
+  color: var(--gray);
+}
+
+.tech-panel {
+  display: none;
+  animation: fadein .3s ease;
+}
+
+.tech-panel.active { display: block; }
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(168,216,64,0.12);
+  border: 1px solid rgba(168,216,64,0.3);
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--lime);
+  letter-spacing: .06em;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.panel-body {
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+
+.panel-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.5;
+}
+
+.fact::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* ── PRODUCTS GRID ─────────────────────────── */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: 6px;
+  padding: 28px 26px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s ease;
+}
+
+.product-card:hover { transform: translateY(-3px); }
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--green);
+}
+
+.product-card h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.product-card p {
+  font-size: 13px;
+  color: #6a7a72;
+  line-height: 1.65;
+}
+
+.product-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: rgba(46,125,50,0.08);
+  padding: 3px 9px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+}
+
+/* ── TIMELINE ──────────────────────────────── */
+.timeline {
+  position: relative;
+  margin-top: 52px;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--lime), transparent);
+}
+
+.t-item {
+  position: relative;
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all .5s ease;
+}
+
+.t-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.t-item::before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 2px solid var(--forest);
+}
+
+.t-year {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--lime);
+  margin-bottom: 4px;
+}
+
+.t-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 17px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.t-desc {
+  font-size: 13.5px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+/* ── CASE STUDY ────────────────────────────── */
+.case-card {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 48px;
+}
+
+.case-header {
+  background: var(--forest);
+  padding: 32px 36px;
+  border-bottom: 2px solid var(--lime);
+}
+
+.case-header h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.case-header p {
+  font-size: 13.5px;
+  color: var(--gray);
+}
+
+.case-body {
+  padding: 32px 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.case-stat h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+.case-stat p {
+  font-size: 12.5px;
+  color: #6a7a72;
+  line-height: 1.5;
+}
+
+.case-story {
+  padding: 0 36px 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.story-block {
+  background: #f8f7f4;
+  border-radius: 6px;
+  padding: 20px 18px;
+}
+
+.story-block h5 {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.story-block p {
+  font-size: 13px;
+  color: #5a6b62;
+  line-height: 1.65;
+}
+
+/* ── CREDENTIALS ───────────────────────────── */
+.creds-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.cred-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: border-color .2s;
+}
+
+.cred-card:hover {
+  border-color: rgba(168,216,64,0.4);
+}
+
+.cred-icon {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.cred-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 15px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.cred-desc {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+/* ── CONTACT ───────────────────────────────── */
+.contact-section {
+  background: var(--green);
+  padding: 80px 48px;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.contact-section p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.8);
+  max-width: 500px;
+  margin: 0 auto 36px;
+  line-height: 1.65;
+}
+
+.contact-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.contact-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 30px;
+  font-size: 14px;
+  color: var(--white);
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: background .2s ease;
+}
+
+.contact-pill:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* ── QUOTE ─────────────────────────────────── */
+.quote-section {
+  padding: 80px 48px;
+  text-align: center;
+}
+
+.quote-mark {
+  font-family: 'DM Serif Display', serif;
+  font-size: 80px;
+  color: var(--lime);
+  line-height: .6;
+  margin-bottom: 16px;
+  opacity: .4;
+}
+
+.quote-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(20px, 3vw, 30px);
+  font-style: italic;
+  color: var(--white);
+  max-width: 700px;
+  margin: 0 auto 20px;
+  line-height: 1.45;
+}
+
+.quote-attr {
+  font-size: 13px;
+  color: var(--gray);
+  letter-spacing: .06em;
+}
+
+/* ── RESPONSIVE ────────────────────────────── */
+@media (max-width: 800px) {
+  .hero { padding: 40px 24px 60px; }
+  .section { padding: 64px 24px; }
+  .prob-sol { grid-template-columns: 1fr; }
+  .prob-col { border-radius: 2px 2px 0 0; }
+  .sol-col { border-radius: 0 0 2px 2px; }
+  .tech-layout { grid-template-columns: 1fr; gap: 32px; }
+  .products-grid { grid-template-columns: 1fr; }
+  .creds-grid { grid-template-columns: repeat(2, 1fr); }
+  .case-body { grid-template-columns: 1fr; }
+  .case-story { grid-template-columns: 1fr; }
+  .hero-stats { gap: 28px; }
+  .nav-dots { display: none; }
+  .contact-section { padding: 60px 24px; }
+  .quote-section { padding: 60px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" aria-label="Page sections">
+  <button class="dot active" onclick="scrollTo('#hero')" title="Home"></button>
+  <button class="dot" onclick="scrollTo('#problem')" title="The Problem"></button>
+  <button class="dot" onclick="scrollTo('#technology')" title="Technology"></button>
+  <button class="dot" onclick="scrollTo('#products')" title="Products"></button>
+  <button class="dot" onclick="scrollTo('#history')" title="History"></button>
+  <button class="dot" onclick="scrollTo('#casestudy')" title="Case Study"></button>
+  <button class="dot" onclick="scrollTo('#credentials')" title="Credentials"></button>
+  <button class="dot" onclick="scrollTo('#contact')" title="Contact"></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+
+  <div class="logo-mark">
+    <img src="data:image/png;base64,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" alt="Delta Remediation" style="height:44px;width:auto;">
+  </div>
+
+  <div class="hero-eyebrow">Alberta, Canada · Global Reach</div>
+
+  <h1 class="hero-headline">
+    We don't move<br>contamination.<br>
+    We <em>eliminate</em> it.
+  </h1>
+
+  <p class="hero-sub">
+    BioLogix — Delta's proprietary bioremediation technology — uses naturally occurring bacteria to break down hydrocarbons directly in the ground. No excavation. No trucks. No landfill.
+  </p>
+
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">250K m³</div>
+      <div class="hero-stat-label">Soil Treated</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">200+</div>
+      <div class="hero-stat-label">Projects Completed</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">$4M+</div>
+      <div class="hero-stat-label">Client Savings</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">100%</div>
+      <div class="hero-stat-label">Success Rate</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- PROBLEM + SOLUTION -->
+<section class="section" id="problem">
+  <div class="eyebrow">The Challenge</div>
+  <h2 class="section-title" style="max-width:600px;">The old way of cleaning up contamination is broken.</h2>
+
+  <div class="prob-sol">
+    <div class="prob-col">
+      <div class="col-label">Traditional Approach</div>
+      <h3>Dig it up. Ship it out. Hope for the best.</h3>
+      <p>The conventional method excavates contaminated soil, loads it onto trucks, and ships it to a landfill. The contamination moves — but it doesn't disappear. It's expensive, slow, carbon-heavy, and creates long-term liability at the disposal site. Landfills are filling up and new facilities aren't being approved. It's an industry built on avoidance, not solutions.</p>
+    </div>
+    <div class="sol-col">
+      <div class="col-label">Delta's Approach</div>
+      <h3>Feed the bacteria. Let nature finish the job.</h3>
+      <p>Delta deploys BioLogix — a concentrated consortium of naturally occurring hydrocarbon-eating bacteria — directly onto the contaminated site. The bacteria consume the oil and produce only carbon dioxide and water. The soil stays in place. The contamination is eliminated, not relocated. Projects typically complete within one warm season.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY TABS -->
+<section class="section section-mid" id="technology">
+  <div class="eyebrow">BioLogix Technology</div>
+  <h2 class="section-title" style="max-width:600px;">Three technologies. One treatment. No competition offers this.</h2>
+
+  <div class="tech-layout">
+    <div class="tech-tabs">
+      <div class="tech-tab active" onclick="showPanel(0)">
+        <div class="tab-num">01</div>
+        <div class="tab-title">Bio-Stimulation</div>
+        <div class="tab-hint">Feeding what's already there</div>
+      </div>
+      <div class="tech-tab" onclick="showPanel(1)">
+        <div class="tab-num">02</div>
+        <div class="tab-title">Bio-Augmentation</div>
+        <div class="tab-hint">Introducing specialist bacteria</div>
+      </div>
+      <div class="tech-tab" onclick="showPanel(2)">
+        <div class="tab-num">03</div>
+        <div class="tab-title">Surfactant Release</div>
+        <div class="tab-hint">Unlocking trapped contamination</div>
+      </div>
+      <div class="tech-tab" onclick="showPanel(3)">
+        <div class="tab-num">04</div>
+        <div class="tab-title">In-Situ vs Ex-Situ</div>
+        <div class="tab-hint">Flexible deployment</div>
+      </div>
+    </div>
+
+    <div class="tech-panels">
+      <div class="tech-panel active">
+        <div class="panel-tag">BioLogix Nutrient</div>
+        <h3 class="panel-title">Most sites already have oil-eating bacteria. They just need food.</h3>
+        <p class="panel-body">Bio-stimulation supplies nutrients directly to the naturally occurring hydrocarbon-degrading bacteria already present in the soil. Well-fed bacteria multiply faster and degrade contamination more aggressively — without introducing anything foreign into the environment.</p>
+        <div class="panel-facts">
+          <div class="fact">Accelerates natural degradation rates significantly</div>
+          <div class="fact">Works with existing site biology — nothing artificial added</div>
+          <div class="fact">Often the first step in a combined BioLogix treatment</div>
+        </div>
+      </div>
+      <div class="tech-panel">
+        <div class="panel-tag">BioLogix Microbes & 2XP</div>
+        <h3 class="panel-title">When the existing bacteria aren't enough, we bring reinforcements.</h3>
+        <p class="panel-body">BioLogix Microbes introduces a concentrated consortium of Pseudomonas and Archaea organisms — the most aggressive hydrocarbon degraders found in nature — directly into the contaminated site. These are wild-sourced, non-GMO, and internationally approved. BioLogix 2XP is the premium freeze-dried version, now Ontario ECA certified.</p>
+        <div class="panel-facts">
+          <div class="fact">Degrades petroleum at up to 15 mg/L/hr</div>
+          <div class="fact">Non-pathogenic, non-GMO — safe for people, plants, and animals</div>
+          <div class="fact">Ontario Environmental Compliance Approval received 2025/2026</div>
+          <div class="fact">Listed on DSL (Canada) and US EPA National Contingency List</div>
+        </div>
+      </div>
+      <div class="tech-panel">
+        <div class="panel-tag">BioLogix Surfactant</div>
+        <h3 class="panel-title">Oil clings to soil. The surfactant breaks that grip.</h3>
+        <p class="panel-body">Oil molecules bind tightly to soil particles, making them inaccessible to bacteria. BioLogix Surfactant — a non-toxic, biodegradable formulation — acts like a natural soap, releasing the hydrocarbon from the soil matrix so bacteria can reach and consume it. Biodegrades completely within 28 days.</p>
+        <div class="panel-facts">
+          <div class="fact">Penetrates clay layers and difficult soil structures</div>
+          <div class="fact">100% biodegradable within 28 days</div>
+          <div class="fact">Synergistic with the BioLogix microbe products</div>
+          <div class="fact">Safe for use in sensitive environmental applications</div>
+        </div>
+      </div>
+      <div class="tech-panel">
+        <div class="panel-tag">Deployment Methods</div>
+        <h3 class="panel-title">Treated in place, or excavated and treated — Delta does both.</h3>
+        <p class="panel-body">In-situ treatment means the soil stays in the ground while BioLogix works through injection, broadcasting, or fracturing. Ex-situ treatment excavates soil into windrows or bioreactor systems for faster processing. Delta's custom Soil Remediation Machine (SRM) can process up to 1,500 m³/day.</p>
+        <div class="panel-facts">
+          <div class="fact">High and low pressure injection systems available</div>
+          <div class="fact">Works on sites from 10 m³ to 30,000 m³ soil volume</div>
+          <div class="fact">Helicopter-deployable for remote northern sites</div>
+          <div class="fact">BioLogix Re²Growth bioreactor for on-site bacteria cultivation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section section-light" id="products">
+  <div class="eyebrow eyebrow-dark">Product Line</div>
+  <h2 class="section-title section-title-light">Every contamination scenario. One product family.</h2>
+  <p class="section-body section-body-dark">Delta's BioLogix range is manufactured under the EPA Safer Choice Program. All components are non-toxic, non-GMO, and can be shipped globally without restriction.</p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-tag">Hydrocarbon · Petroleum</div>
+      <h4>BioLogix 2XP Hydrocarbon Degrader</h4>
+      <p>Delta's flagship product — freeze-dried Pseudomonas cultures that activate on-site for maximum activity. DSL-approved. Ontario ECA certified. Treats crude oil, diesel, gasoline, PAHs, lubricating oils, and more.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-tag">Oil Spill · Water · Soil</div>
+      <h4>BioLogix Archaea Consortium</h4>
+      <p>Dormant bacteria shipped in bentonite-clay carrier that activate on water contact. Derived from deep-sea vents and volcanic environments — naturally selected for aggressive hydrocarbon metabolism.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-tag">Salt Contamination</div>
+      <h4>BioLogix Salt Binder</h4>
+      <p>A humified soil extract that binds sodium and chloride ions, neutralizing salt contamination and restoring soil for plant growth. Vegetation typically viable in 7–14 days. Encapsulation complete in 30–90 days.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-tag">Surfactant · Penetration</div>
+      <h4>BioLogix Surfactant</h4>
+      <p>A non-ethoxylated, non-butyl based surfactant designed for environmental remediation. Releases oil from soil particles, penetrates clay layers, and degrades completely within 28 days. Synergistic with all BioLogix microbes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY TIMELINE -->
+<section class="section" id="history">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;">
+    <div>
+      <div class="eyebrow">Company Timeline</div>
+      <h2 class="section-title" style="max-width:420px;">Built over decades. Proven in the field.</h2>
+      <p class="section-body" style="margin-top:16px;">From a government grant-backed research project to a globally recognized bioremediation technology company. Delta's history is the history of BioLogix.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-year">1989</div>
+        <div class="t-title">Exxon Valdez Spill</div>
+        <div class="t-desc">Bioremediation proves viable for complex petroleum spills, sparking research that eventually leads to BioLogix.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2015</div>
+        <div class="t-title">Delta Remediation Founded</div>
+        <div class="t-desc">Established with government NSERC grants totalling $150,000+ to develop BioLogix technology with 4 Canadian universities.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2018</div>
+        <div class="t-title">BioLogix 2XP Released</div>
+        <div class="t-desc">Launch of the flagship hydrocarbon degrader. Advanced, eco-friendly, and proven in field conditions.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2019</div>
+        <div class="t-title">First Major International Project</div>
+        <div class="t-desc">Nigeria — 14,500 m³ of soil successfully bioremediated at HYPREP site. Delta goes global.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2020</div>
+        <div class="t-title">Government of Canada Recognition</div>
+        <div class="t-desc">Trade Commissioners Service recognizes Delta as a leader and innovator in the environmental industry.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2022</div>
+        <div class="t-title">BioLogix Re²Growth Bioreactor</div>
+        <div class="t-desc">26,000+ m³ of fuel-contaminated soils treated using on-site cultivated bacteria in a remote Canadian community.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2025–2026</div>
+        <div class="t-title">Ontario ECA Approval</div>
+        <div class="t-desc">BioLogix 2XP receives Environmental Compliance Approval from the Province of Ontario. Now shipping to partner sites across the province.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="section section-light" id="casestudy">
+  <div class="eyebrow eyebrow-dark">Success Story</div>
+  <h2 class="section-title section-title-light">Southern Alberta Lagoon — Crude Oil Emergency</h2>
+  <p class="section-body section-body-dark">A vacuum truck operator unknowingly emptied 5,000+ litres of crude oil into a community wastewater lagoon. The water treatment system shut down immediately, threatening the local water supply.</p>
+
+  <div class="case-card">
+    <div class="case-header">
+      <h3>The Problem: $300,000 traditional cleanup. Delta's solution: a fraction of that.</h3>
+      <p>Standard hydro-vac extraction would have cost in excess of $300,000 and required hazardous waste disposal hours away. Delta proposed BioLogix bioremediation instead.</p>
+    </div>
+    <div class="case-body">
+      <div class="case-stat">
+        <h4>2 days</h4>
+        <p>Total on-site time (setup + application)</p>
+      </div>
+      <div class="case-stat">
+        <h4>19 days</h4>
+        <p>Time to 99.99% hydrocarbon elimination</p>
+      </div>
+      <div class="case-stat">
+        <h4>99.99%</h4>
+        <p>Oil degraded post-treatment</p>
+      </div>
+    </div>
+    <div class="case-story">
+      <div class="story-block">
+        <h5>How It Was Done</h5>
+        <p>Delta augmented the lagoon's natural microbial population with specialized BioLogix Archaea bacteria. The pond's biology was amplified by orders of magnitude compared to natural levels, rapidly degrading all hydrocarbons within 3 weeks.</p>
+      </div>
+      <div class="story-block">
+        <h5>The Result</h5>
+        <p>99.99% of oil was degraded within 19 days of treatment. The water treatment system was restored. The community's water supply was protected — at a fraction of the cost of conventional removal methods.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="section" id="credentials">
+  <div class="eyebrow">Safety & Compliance</div>
+  <h2 class="section-title" style="max-width:540px;">Every certification that matters in this industry.</h2>
+
+  <div class="creds-grid">
+    <div class="cred-card">
+      <div class="cred-icon">🏅</div>
+      <div class="cred-name">COR Certified</div>
+      <div class="cred-desc">Certificate of Recognition from Alberta Construction Safety Association — scores exceeding industry standards.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">✅</div>
+      <div class="cred-name">ComplyWorks</div>
+      <div class="cred-desc">Recognized for compliance excellence in safety, risk management, and regulatory adherence.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🔒</div>
+      <div class="cred-name">ISNetworld</div>
+      <div class="cred-desc">Acknowledged for meeting rigorous industry compliance standards across safety and operations.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🌿</div>
+      <div class="cred-name">ESAA Member</div>
+      <div class="cred-desc">Environmental Services Association Alberta — committed to sustainable practices and continuous improvement.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🇺🇸</div>
+      <div class="cred-name">EPA Safer Choice</div>
+      <div class="cred-desc">BioLogix manufactured under EPA Safer Choice Program. All components non-toxic and readily biodegradable.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🇨🇦</div>
+      <div class="cred-name">DSL Approved</div>
+      <div class="cred-desc">Domestic Substances List approval. Non-controlled — can be shipped worldwide without restriction.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🏛️</div>
+      <div class="cred-name">NCP Listed</div>
+      <div class="cred-desc">US National Contingency Plan listing since inception. Approved for use in US environmental response operations.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🍃</div>
+      <div class="cred-name">Ontario ECA</div>
+      <div class="cred-desc">Environmental Compliance Approval from Province of Ontario for BioLogix 2XP. Now active across Ontario partner sites.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <div class="quote-mark">"</div>
+  <p class="quote-text">As champions for the environment, we are proud to offer sustainable solutions which increase efficiency in remediation.</p>
+  <div class="quote-attr">Robert Lacey — Founder & President, Delta Remediation</div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <h2>Ready to remediate?</h2>
+  <p>Delta provides free initial site assessments — no cost, no commitment. Our team will evaluate your site and propose a remedial action plan tailored to your contamination profile.</p>
+  <div class="contact-row">
+    <a class="contact-pill" href="tel:17809627991">📞 +1 780 962 7991</a>
+    <a class="contact-pill" href="mailto:info@deltaremediation.com">✉️ info@deltaremediation.com</a>
+    <a class="contact-pill" href="https://www.deltaremediation.com" target="_blank">🌐 deltaremediation.com</a>
+  </div>
+</section>
+
+<script>
+// Tab system
+function showPanel(index) {
+  document.querySelectorAll('.tech-tab').forEach((t,i) => t.classList.toggle('active', i === index));
+  document.querySelectorAll('.tech-panel').forEach((p,i) => p.classList.toggle('active', i === index));
+}
+
+// Nav dots
+function scrollTo(id) {
+  document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Active dot on scroll
+const sections = document.querySelectorAll('section[id], div.quote-section');
+const dots = document.querySelectorAll('.dot');
+
+const sectionIds = ['hero','problem','technology','products','history','casestudy','credentials','contact'];
+
+window.addEventListener('scroll', () => {
+  let current = 0;
+  sectionIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 200) current = i;
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === current));
+});
+
+// Timeline animation
+const tItems = document.querySelectorAll('.t-item');
+const tObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+tItems.forEach(t => tObs.observe(t));
+
+// History grid fix for mobile
+function fixHistoryGrid() {
+  const histSection = document.getElementById('history');
+  if (histSection) {
+    const grid = histSection.querySelector('div[style*="grid"]');
+    if (grid && window.innerWidth <= 800) {
+      grid.style.gridTemplateColumns = '1fr';
+      grid.style.gap = '40px';
+    }
+  }
+}
+fixHistoryGrid();
+window.addEventListener('resize', fixHistoryGrid);
+</script>
+
+</body>
+</html>
